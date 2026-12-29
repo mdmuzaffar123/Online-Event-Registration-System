@@ -23,10 +23,13 @@ export function signToken(userId) {
 export function sendTokenResponse(res, user, statusCode = 200) {
   const token = signToken(user._id);
   const days = Number(process.env.COOKIE_EXPIRES_DAYS || 7);
+  const isProd = process.env.NODE_ENV === "production";
   res.cookie("token", token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    // In production the frontend (e.g. Vercel) and backend (Render) are on
+    // different domains, so the auth cookie must be SameSite=None + Secure.
+    secure: isProd,
+    sameSite: isProd ? "none" : "lax",
     maxAge: days * 24 * 60 * 60 * 1000,
   });
   const safe = user.toJSON ? user.toJSON() : user;

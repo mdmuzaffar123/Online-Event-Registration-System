@@ -20,6 +20,10 @@ import notificationRoutes from "./routes/notificationRoutes.js";
 
 const app = express();
 
+// Trust the hosting platform's proxy (Render/Heroku) so secure cookies
+// and client IPs (for rate limiting) are handled correctly.
+app.set("trust proxy", 1);
+
 // Security + parsing
 app.use(helmet());
 app.use(

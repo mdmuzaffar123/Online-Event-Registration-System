@@ -1,0 +1,38 @@
+# Render Blueprint for the EventHub backend API.
+# In Render: New + -> Blueprint -> connect this GitHub repo. Render reads this file.
+# Secrets (MONGO_URI, SMTP_*) are marked sync:false so you enter them in the dashboard.
+services:
+  - type: web
+    name: eventhub-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: COOKIE_EXPIRES_DAYS
+        value: "7"
+      # Auto-generated strong secret (kept by Render; you never see or manage it)
+      - key: JWT_SECRET
+        generateValue: true
+      # Set these in the Render dashboard (Environment tab)
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
